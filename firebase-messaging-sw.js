@@ -17,3 +17,20 @@ firebase.initializeApp({
 
 const messaging =
     firebase.messaging();
+
+messaging.onBackgroundMessage((payload) => {
+
+  console.log(
+    "[firebase-messaging-sw.js] Message reçu",
+    payload
+  );
+
+  self.registration.showNotification(
+    payload.notification.title,
+    {
+      body: payload.notification.body,
+      icon: "/assets/Image1.png"
+    }
+  );
+
+});
