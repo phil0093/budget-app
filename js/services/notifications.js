@@ -9,12 +9,23 @@ from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
 
 import {
     getMessaging,
-    getToken
+    getToken,
+    onMessage
 }
 from "https://www.gstatic.com/firebasejs/12.2.1/firebase-messaging.js";
 
 const messaging =
     getMessaging(app);
+
+onMessage(messaging, (payload) => {
+  console.log("Notification reçue :", payload);
+
+  alert(
+    payload.notification?.title +
+    "\n\n" +
+    payload.notification?.body
+  );
+});
 
 export async function initialiserNotifications() {
 
