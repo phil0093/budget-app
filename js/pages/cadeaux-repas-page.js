@@ -201,10 +201,7 @@ function dessinerSection(
                                             >
        
                                                 ${(item.description || "")
-                                                    
-                                                    .replaceAll("\r\n", "<br>")
-                                                    .replaceAll("\n", "<br>")
-                                                    .trim()
+
                                                 }
 
                                             </div>
