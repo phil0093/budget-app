@@ -488,6 +488,19 @@ function(id) {
 
 };
 
+window.fermerPopupProduitStock =
+async function() {
+
+    document
+        .getElementById(
+            "popupProduitStock"
+        )
+        ?.remove();
+
+    await afficherStocks();
+
+};
+
 window.ouvrirConsommationStock =
 function(
     produitId,
@@ -578,16 +591,12 @@ function(
                             btnFermerCoursePopup
                         "
                         onclick="
-                            document
-                            .getElementById(
-                                'popupConsommationStock'
-                            )
-                            .remove()
+                            fermerPopupProduitStock()
                         "
                     >
-
+                    
                         Fermer
-
+                    
                     </button>
 
                 </div>
@@ -1165,6 +1174,9 @@ async function(
     const stocksProduit =
         [...produit.stocks];
 
+    const nbLignesAvant =
+        stocksProduit.length;
+    
     stocksProduit[
         stockIndex
     ].quantite -= consommation;
@@ -1208,13 +1220,35 @@ async function(
             "popupConsommationStock"
         )
         ?.remove();
+    
+    if (
+        nbLignesAvant > 1
+        &&
+        stocksProduit.length > 0
+    ) {
 
-    document
-        .getElementById(
-            "popupProduitStock"
-        )
-        ?.remove();
-
-    await afficherStocks();
+    
+        document
+            .getElementById(
+                "popupProduitStock"
+            )
+            ?.remove();
+    
+        ouvrirProduitStock(
+            produitId
+        );
+    
+    }
+    else {
+    
+        document
+            .getElementById(
+                "popupProduitStock"
+            )
+            ?.remove();
+    
+        await afficherStocks();
+    
+    }
 
 };
