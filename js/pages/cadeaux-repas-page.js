@@ -83,7 +83,7 @@ function dessinerCadeauxRepas(donnees) {
         </div>
         
         ${dessinerSection(
-            "",
+            "cadeau",
             cadeaux
         )}
 
@@ -109,7 +109,7 @@ function dessinerCadeauxRepas(donnees) {
         </div>
         
         ${dessinerSection(
-            "",
+            "repas",
             repas
         )}
 
@@ -118,7 +118,7 @@ function dessinerCadeauxRepas(donnees) {
 }
 
 function dessinerSection(
-    titre,
+    type,
     elements
 ) {
 
@@ -152,13 +152,13 @@ function dessinerSection(
         });
     
     return `
-
-        ${titre ? `<h3>${titre}</h3>` : ""}
     
         ${Object.keys(groupes)
             .sort()
             .map(personne => {
-    
+
+                const cle = `${type}|${personne}`;
+                
                 const ouvert =
                     elementsOuverts.has(
                         personne
@@ -172,6 +172,7 @@ function dessinerSection(
                             class="enteteRecette"
                             onclick="
                                 toggleCadeauxRepas(
+                                    '${type}',
                                     '${personne}'
                                 )
                             "
@@ -254,21 +255,22 @@ function dessinerSection(
 }
 
 window.toggleCadeauxRepas =
-function(personne) {
+function(type, personne) {
+
+    const cle = `${type}|${personne}`;
 
     const etaitOuvert =
-        elementsOuverts.has(
-            personne
-        );
+        elementsOuverts.has(cle);
 
-    elementsOuverts.clear();
+    // ferme uniquement les éléments ouverts de CETTE catégorie
+    [...elementsOuverts].forEach(k => {
+        if (k.startsWith(`${type}|`)) {
+            elementsOuverts.delete(k);
+        }
+    });
 
     if (!etaitOuvert) {
-
-        elementsOuverts.add(
-            personne
-        );
-
+        elementsOuverts.add(cle);
     }
 
     afficherCadeauxRepas();
