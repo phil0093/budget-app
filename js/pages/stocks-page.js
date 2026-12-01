@@ -188,10 +188,16 @@ function dessinerSectionStock(
                 
                     ${categorie}
                 
-                    ${texteResume
-                        ? " - " + texteResume
-                        : ""
-                    }
+                    <span
+                        class="resumeCategorieStock"
+                    >
+                
+                        ${texteResume
+                            ? " - " + texteResume
+                            : ""
+                        }
+                
+                    </span>
                 
                 </div>
 
