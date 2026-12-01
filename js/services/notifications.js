@@ -79,8 +79,7 @@ export async function initialiserNotifications() {
                     auth.currentUser?.email || "",
                 dateMaj:
                     new Date().toISOString(),
-                test:
-                    "VERSION_V2"
+
             }
         );
         
