@@ -533,16 +533,12 @@ function(id) {
                             btnFermerCoursePopup
                         "
                         onclick="
-                            document
-                            .getElementById(
-                                'popupProduitStock'
-                            )
-                            .remove()
+                            fermerPopupProduitStock()
                         "
                     >
-
+                    
                         Fermer
-
+                    
                     </button>
 
                 </div>
@@ -660,7 +656,11 @@ function(
                             btnFermerCoursePopup
                         "
                         onclick="
-                            fermerPopupProduitStock()
+                            document
+                            .getElementById(
+                                'popupConsommationStock'
+                            )
+                            .remove()
                         "
                     >
                     
