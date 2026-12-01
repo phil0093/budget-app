@@ -199,9 +199,7 @@ function dessinerSection(
                                             <div
                                                 class="titreCadeauRepas"
                                             >
-
-                                                ${console.log(JSON.stringify(item.description));}
-        
+       
                                                 ${(item.description || "")
                                                     
                                                     .replaceAll("\r\n", "<br>")
@@ -209,7 +207,6 @@ function dessinerSection(
                                                     .trim()
                                                 }
 
-                                                ${console.log(JSON.stringify(item.description));}
                                             </div>
     
                                             <div
