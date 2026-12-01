@@ -739,10 +739,15 @@ function(champ) {
 
         .filter(
             unite =>
+        
                 unite
                 .toLowerCase()
-                .includes(
-                    texte
+                .split(" ")
+                .some(
+                    mot =>
+                        mot.startsWith(
+                            texte
+                        )
                 )
         )
 
@@ -914,10 +919,15 @@ function(champ) {
 
         .filter(
             unite =>
+        
                 unite
                 .toLowerCase()
-                .includes(
-                    texte
+                .split(" ")
+                .some(
+                    mot =>
+                        mot.startsWith(
+                            texte
+                        )
                 )
         )
 
