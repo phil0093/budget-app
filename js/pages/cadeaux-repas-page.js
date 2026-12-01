@@ -150,6 +150,13 @@ function dessinerSection(
             );
     
         });
+
+    console.log(JSON.stringify(item.description));
+    console.log(JSON.stringify(item.description
+        .replaceAll("\r\n", "<br>")
+        .replaceAll("\n", "<br>")
+        .trim() ));
+    
     return `
 
         ${titre ? `<h3>${titre}</h3>` : ""}
@@ -198,7 +205,7 @@ function dessinerSection(
                                             <div
                                                 class="titreCadeauRepas"
                                             >
-    
+                                            
                                                 ${(item.description || "")
                                                     
                                                     .replaceAll("\r\n", "<br>")
