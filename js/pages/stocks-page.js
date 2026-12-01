@@ -21,7 +21,7 @@ from "../utils.js";
 
 let stocks = [];
 let unitesStock = [];
-
+let categorieOuverte = null;
 
 window.afficherStocks =
 async function() {
@@ -118,51 +118,52 @@ function dessinerSectionStock(
             );
 
         const resumeCategorie = {};
-            produits.forEach(produit => {
-            
-                (produit.stocks || [])
-                    .forEach(stock => {
-            
-                        const mots =
-                            stock.unite
-                            .trim()
-                            .split(/\s+/);
-                        
-                        const uniteCourte =
-                        
-                            mots.length === 1
-                        
-                            ? stock.unite
-                        
-                            : mots
-                                .map(
-                                    mot =>
-                                        mot.charAt(0)
-                                        .toUpperCase()
-                                )
-                                .join("");
-            
-                        if (
-                            !resumeCategorie[
-                                uniteCourte
-                            ]
-                        ) {
-            
-                            resumeCategorie[
-                                uniteCourte
-                            ] = 0;
-            
-                        }
-            
+
+        produits.forEach(produit => {
+
+            (produit.stocks || [])
+                .forEach(stock => {
+
+                    const mots =
+                        stock.unite
+                        .trim()
+                        .split(/\s+/);
+
+                    const uniteCourte =
+
+                        mots.length === 1
+
+                        ? stock.unite
+
+                        : mots
+                            .map(
+                                mot =>
+                                    mot.charAt(0)
+                                    .toUpperCase()
+                            )
+                            .join("");
+
+                    if (
+                        !resumeCategorie[
+                            uniteCourte
+                        ]
+                    ) {
+
                         resumeCategorie[
                             uniteCourte
-                        ] += Number(
-                            stock.quantite || 0
-                        );
-            
-                    });
-            
-            });
+                        ] = 0;
+
+                    }
+
+                    resumeCategorie[
+                        uniteCourte
+                    ] += Number(
+                        stock.quantite || 0
+                    );
+
+                });
+
+        });
 
         const texteResume =
             Object.entries(
@@ -173,7 +174,12 @@ function dessinerSectionStock(
                     `${qte} ${unite}`
             )
             .join(" ");
-        
+
+        const ouverte =
+            categorieOuverte
+            ===
+            `${section}-${categorie}`;
+
         return `
 
             <div
@@ -182,31 +188,44 @@ function dessinerSectionStock(
 
                 <div
                     class="enteteRecette"
+                    onclick="
+                        toggleCategorieStock(
+                            '${section}',
+                            '${categorie}'
+                        )
+                    "
                 >
-                
+
+                    ${ouverte ? "▼" : "▶"}
+
                     ${ICONES_STOCK[categorie]}
-                
+
                     ${categorie}
-                
+
                     <span
                         class="resumeCategorieStock"
                     >
-                
-                        ${texteResume
+
+                        ${
+                            texteResume
                             ? " - " + texteResume
                             : ""
                         }
-                
+
                     </span>
-                
+
                 </div>
 
+                ${ouverte
 
-                ${produits
-                    .map(
-                        dessinerProduit
-                    )
-                    .join("")
+                    ? produits
+                        .map(
+                            dessinerProduit
+                        )
+                        .join("")
+
+                    : ""
+
                 }
 
             </div>
@@ -217,6 +236,36 @@ function dessinerSectionStock(
     .join("");
 
 }
+
+window.toggleCategorieStock =
+function(
+    section,
+    categorie
+) {
+
+    const cle =
+        `${section}-${categorie}`;
+
+    if (
+        categorieOuverte
+        ===
+        cle
+    ) {
+
+        categorieOuverte =
+            null;
+
+    }
+    else {
+
+        categorieOuverte =
+            cle;
+
+    }
+
+    dessinerStocks();
+
+};
 
 function dessinerProduit(
     produit
