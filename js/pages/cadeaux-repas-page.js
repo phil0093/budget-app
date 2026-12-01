@@ -82,10 +82,7 @@ function dessinerCadeauxRepas(donnees) {
         
         </div>
         
-        ${dessinerSection(
-            "",
-            cadeaux
-        )}
+        ${dessinerSection(cadeaux)}
 
         <br>
 
