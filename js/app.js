@@ -9,6 +9,7 @@ import "./pages/course-page.js";
 import "./pages/documents-page.js";
 import "./pages/cadeaux-repas-page.js";
 import "./pages/recherche-page.js";
+import "./pages/stocks-page.js";
 import {masquerZones} from "./utils.js";
 import { chargerRdvsMois } from "./services/calendrier.js";
 
