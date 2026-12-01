@@ -201,7 +201,7 @@ function dessinerSection(
                                             >
        
                                                 ${(item.description || "")
-
+                                                    .trim()
                                                 }
 
                                             </div>
