@@ -723,7 +723,7 @@ function(champ) {
         );
 
     if (
-        texte.length < 2
+        texte.length < 1
     ) {
 
         conteneur.innerHTML =
@@ -895,7 +895,7 @@ function(champ) {
         .toLowerCase();
 
     if (
-        texte.length < 2
+        texte.length < 1
     ) {
 
         document.getElementById(
