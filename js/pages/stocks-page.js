@@ -123,15 +123,24 @@ function dessinerSectionStock(
                 (produit.stocks || [])
                     .forEach(stock => {
             
-                        const uniteCourte =
+                        const mots =
                             stock.unite
-                            .split(" ")
-                            .map(
-                                mot =>
-                                    mot.charAt(0)
-                                    .toUpperCase()
-                            )
-                            .join("");
+                            .trim()
+                            .split(/\s+/);
+                        
+                        const uniteCourte =
+                        
+                            mots.length === 1
+                        
+                            ? stock.unite
+                        
+                            : mots
+                                .map(
+                                    mot =>
+                                        mot.charAt(0)
+                                        .toUpperCase()
+                                )
+                                .join("");
             
                         if (
                             !resumeCategorie[
