@@ -71,3 +71,40 @@ export async function supprimerStock(
     );
 
 }
+
+export async function chargerUnitesStock() {
+
+    const stocks =
+        await chargerStocks();
+
+    const unites =
+        new Set();
+
+    stocks.forEach(
+        produit => {
+
+            (
+                produit.stocks || []
+            ).forEach(
+                stock => {
+
+                    if (
+                        stock.unite
+                    ) {
+
+                        unites.add(
+                            stock.unite
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+    return [...unites]
+        .sort();
+
+}
