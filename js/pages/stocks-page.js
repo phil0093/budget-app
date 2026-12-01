@@ -1,5 +1,7 @@
 import {
-    chargerStocks
+    chargerStocks,
+    ajouterStock,
+    chargerUnitesStock
 }
 from "../services/stocks.js";
 
@@ -15,6 +17,10 @@ import {
 }
 from "../utils.js";
 
+let stocks = [];
+let unitesStock = [];
+
+
 window.afficherStocks =
 async function() {
 
@@ -29,156 +35,442 @@ async function() {
         .classList
         .remove("open");
 
-    const stocks =
+    stocks =
         await chargerStocks();
 
-    dessinerStocks(
-        stocks
-    );
+    unitesStock =
+        await chargerUnitesStock();
+
+    dessinerStocks();
 
 };
 
-function dessinerStocks(
-    stocks
-) {
+function dessinerStocks() {
 
-    let html =
-        `
+    document.getElementById(
+        "contenu"
+    ).innerHTML = `
+
         <h2>
             📦 Gestion des stocks
         </h2>
-        `;
 
-    SECTIONS_STOCK.forEach(
-        section => {
-
-            html += `
+        ${SECTIONS_STOCK
+            .map(section => `
 
                 <div
-                    class="enteteStock"
+                    class="enteteSectionCadeauxRepas"
                 >
 
                     <h3>
 
-                        ${
-                            ICONES_STOCK[
-                                section
-                            ]
-                        }
+                        ${ICONES_STOCK[section]}
 
                         ${section}
 
                     </h3>
 
+                    <button
+                        class="btnAjoutSection"
+                        onclick="
+                            ouvrirPopupAjoutStock(
+                                '${section}'
+                            )
+                        "
+                    >
+                        ➕ Produit
+                    </button>
+
                 </div>
 
-            `;
+                ${dessinerSectionStock(
+                    section
+                )}
 
-            CATEGORIES_STOCK[
-                section
-            ].forEach(
-                categorie => {
+            `)
+            .join("")}
 
-                    const produits =
-                        stocks.filter(
-                            p =>
-                                p.emplacement
-                                === section
+    `;
 
-                                &&
+}
 
-                                p.categorie
-                                === categorie
-                        );
+function dessinerSectionStock(
+    section
+) {
 
-                    html += `
+    return CATEGORIES_STOCK[
+        section
+    ]
+    .map(categorie => {
 
-                        <div
-                            class="blocCategorieStock"
-                        >
+        const produits =
+            stocks.filter(
+                p =>
+                    p.emplacement
+                    === section
 
-                            <div
-                                class="titreCategorieStock"
-                            >
+                    &&
 
-                                ${
-                                    ICONES_STOCK[
-                                        categorie
-                                    ]
-                                }
-
-                                ${categorie}
-
-                            </div>
-
-                            ${produits.length === 0
-                                ? `
-                                    <div
-                                        class="
-                                            stockVide
-                                        "
-                                    >
-                                        Aucun produit
-                                    </div>
-                                `
-                                : produits
-                                    .map(
-                                        produit => `
-                                        
-                                        <div
-                                            class="
-                                                ligneStock
-                                            "
-                                        >
-
-                                            <span>
-
-                                                ${
-                                                    produit.produit
-                                                }
-
-                                            </span>
-
-                                            <span>
-
-                                                ${
-                                                    produit.stocks
-                                                        ?.map(
-                                                            s => `
-                                                            ${s.quantite}
-                                                            ${s.unite}
-                                                            `
-                                                        )
-                                                        .join(
-                                                            ", "
-                                                        )
-                                                        || ""
-                                                }
-
-                                            </span>
-
-                                        </div>
-
-                                        `
-                                    )
-                                    .join("")
-                            }
-
-                        </div>
-
-                    `;
-
-                }
+                    p.categorie
+                    === categorie
             );
 
+        return `
+
+            <div
+                class="carteRecette"
+            >
+
+                <div
+                    class="enteteRecette"
+                >
+
+                    ${ICONES_STOCK[categorie]}
+
+                    ${categorie}
+
+                </div>
+
+                ${produits
+                    .map(
+                        dessinerProduit
+                    )
+                    .join("")
+                }
+
+            </div>
+
+        `;
+
+    })
+    .join("");
+
+}
+
+function dessinerProduit(
+    produit
+) {
+
+    const resume = {};
+
+    (
+        produit.stocks || []
+    ).forEach(stock => {
+
+        if (
+            !resume[
+                stock.unite
+            ]
+        ) {
+
+            resume[
+                stock.unite
+            ] = 0;
+
         }
+
+        resume[
+            stock.unite
+        ] += Number(
+            stock.quantite
+        );
+
+    });
+
+    const texteQuantites =
+        Object.entries(
+            resume
+        )
+        .map(
+            ([unite, qte]) =>
+                `${qte} ${unite}`
+        )
+        .join(
+            " + "
+        );
+
+    return `
+
+        <div
+            class="ligneProduitBDD"
+        >
+
+            <div>
+
+                <strong>
+
+                    ${produit.produit}
+
+                </strong>
+
+                <br>
+
+                <small>
+
+                    ${texteQuantites}
+
+                </small>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+window.ouvrirPopupAjoutStock =
+function(section) {
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+
+        `
+
+        <div
+            id="popupStock"
+            class="popupFond"
+        >
+
+            <div
+                class="popupContenu"
+            >
+
+                <h3>
+
+                    📦 Nouveau produit
+
+                </h3>
+
+                <label>
+                    Catégorie
+                </label>
+
+                <select id="stockCategorie">
+
+                    ${CATEGORIES_STOCK[
+                        section
+                    ]
+                    .map(
+                        cat => `
+
+                        <option>
+
+                            ${cat}
+
+                        </option>
+
+                    `)
+                    .join("")}
+
+                </select>
+
+                <label>
+                    Produit
+                </label>
+
+                <input
+                    id="stockProduit"
+                >
+
+                <label>
+                    Quantité
+                </label>
+
+                <input
+                    id="stockQuantite"
+                    type="number"
+                    step="0.01"
+                >
+
+                <label>
+                    Unité
+                </label>
+
+                <input
+                    id="stockUnite"
+                    oninput="
+                        afficherSuggestionsUnites(
+                            this
+                        )
+                    "
+                >
+
+                <div
+                    id="suggestionsUnites"
+                    class="suggestionsProduits"
+                ></div>
+
+                <div
+                    class="actionsCoursePopup"
+                >
+
+                    <button
+                        class="
+                            btnAjouterCoursePopup
+                        "
+                        onclick="
+                            enregistrerStock(
+                                '${section}'
+                            )
+                        "
+                    >
+
+                        Enregistrer
+
+                    </button>
+
+                    <button
+                        class="
+                            btnFermerCoursePopup
+                        "
+                        onclick="
+                            document
+                            .getElementById(
+                                'popupStock'
+                            )
+                            .remove()
+                        "
+                    >
+
+                        Fermer
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `
+
     );
+
+};
+
+window.afficherSuggestionsUnites =
+function(champ) {
+
+    const texte =
+        champ.value
+        .toLowerCase();
+
+    if (
+        texte.length < 2
+    ) {
+
+        document.getElementById(
+            "suggestionsUnites"
+        ).innerHTML = "";
+
+        return;
+
+    }
+
+    document.getElementById(
+        "suggestionsUnites"
+    ).innerHTML =
+
+        unitesStock
+
+        .filter(
+            unite =>
+                unite
+                .toLowerCase()
+                .includes(
+                    texte
+                )
+        )
+
+        .slice(0, 5)
+
+        .map(
+            unite => `
+
+                <div
+                    class="suggestionProduit"
+                    onclick="
+                        choisirUnite(
+                            '${unite}'
+                        )
+                    "
+                >
+
+                    ${unite}
+
+                </div>
+
+            `
+        )
+
+        .join("");
+
+};
+
+window.choisirUnite =
+function(unite) {
+
+    document.getElementById(
+        "stockUnite"
+    ).value =
+        unite;
+
+    document.getElementById(
+        "suggestionsUnites"
+    ).innerHTML = "";
+
+};
+
+window.enregistrerStock =
+async function(
+    section
+) {
+
+    await ajouterStock({
+
+        emplacement:
+            section,
+
+        categorie:
+            document.getElementById(
+                "stockCategorie"
+            ).value,
+
+        produit:
+            document.getElementById(
+                "stockProduit"
+            ).value,
+
+        stocks: [
+
+            {
+
+                quantite:
+                    Number(
+                        document.getElementById(
+                            "stockQuantite"
+                        ).value
+                    ),
+
+                unite:
+                    document.getElementById(
+                        "stockUnite"
+                    ).value
+
+            }
+
+        ]
+
+    });
 
     document
         .getElementById(
-            "contenu"
+            "popupStock"
         )
-        .innerHTML =
-        html;
+        .remove();
 
-}
+    afficherStocks();
+
+};
+
