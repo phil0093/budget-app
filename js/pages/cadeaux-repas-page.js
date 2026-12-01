@@ -150,12 +150,6 @@ function dessinerSection(
             );
     
         });
-
-    console.log(JSON.stringify(item.description));
-    console.log(JSON.stringify(item.description
-        .replaceAll("\r\n", "<br>")
-        .replaceAll("\n", "<br>")
-        .trim() ));
     
     return `
 
@@ -205,14 +199,17 @@ function dessinerSection(
                                             <div
                                                 class="titreCadeauRepas"
                                             >
-                                            
+
+                                                ${console.log(JSON.stringify(item.description));}
+        
                                                 ${(item.description || "")
                                                     
                                                     .replaceAll("\r\n", "<br>")
                                                     .replaceAll("\n", "<br>")
                                                     .trim()
                                                 }
-    
+
+                                                ${console.log(JSON.stringify(item.description));}
                                             </div>
     
                                             <div
