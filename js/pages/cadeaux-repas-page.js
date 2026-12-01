@@ -161,7 +161,7 @@ function dessinerSection(
                 
                 const ouvert =
                     elementsOuverts.has(
-                        personne
+                        cle
                     );
     
                 return `
