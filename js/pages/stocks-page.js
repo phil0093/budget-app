@@ -117,6 +117,54 @@ function dessinerSectionStock(
                     === categorie
             );
 
+        const resumeCategorie = {};
+            produits.forEach(produit => {
+            
+                (produit.stocks || [])
+                    .forEach(stock => {
+            
+                        const uniteCourte =
+                            stock.unite
+                            .split(" ")
+                            .map(
+                                mot =>
+                                    mot.charAt(0)
+                                    .toUpperCase()
+                            )
+                            .join("");
+            
+                        if (
+                            !resumeCategorie[
+                                uniteCourte
+                            ]
+                        ) {
+            
+                            resumeCategorie[
+                                uniteCourte
+                            ] = 0;
+            
+                        }
+            
+                        resumeCategorie[
+                            uniteCourte
+                        ] += Number(
+                            stock.quantite || 0
+                        );
+            
+                    });
+            
+            });
+
+        const texteResume =
+            Object.entries(
+                resumeCategorie
+            )
+            .map(
+                ([unite, qte]) =>
+                    `${qte} ${unite}`
+            )
+            .join(" ");
+        
         return `
 
             <div
@@ -126,12 +174,18 @@ function dessinerSectionStock(
                 <div
                     class="enteteRecette"
                 >
-
+                
                     ${ICONES_STOCK[categorie]}
-
+                
                     ${categorie}
-
+                
+                    ${texteResume
+                        ? " - " + texteResume
+                        : ""
+                    }
+                
                 </div>
+
 
                 ${produits
                     .map(
