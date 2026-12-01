@@ -217,6 +217,139 @@ function dessinerProduit(
 
 }
 
+window.ouvrirPopupAjoutStock =
+function(section) {
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+
+        `
+
+        <div
+            id="popupStock"
+            class="popupFond"
+        >
+
+            <div
+                class="popupContenu"
+            >
+
+                <h3>
+
+                    📦 Nouveau produit
+
+                </h3>
+
+                <label>
+                    Catégorie
+                </label>
+
+                <select id="stockCategorie">
+
+                    ${CATEGORIES_STOCK[
+                        section
+                    ]
+                    .map(
+                        cat => `
+
+                        <option>
+
+                            ${cat}
+
+                        </option>
+
+                    `
+                    )
+                    .join("")}
+
+                </select>
+
+                <label>
+                    Produit
+                </label>
+
+                <input
+                    id="stockProduit"
+                    placeholder="Produit"
+                >
+
+                <label>
+                    Quantité
+                </label>
+
+                <input
+                    id="stockQuantite"
+                    type="number"
+                    step="0.01"
+                >
+
+                <label>
+                    Unité
+                </label>
+
+                <input
+                    id="stockUnite"
+                    placeholder="Unité"
+                    oninput="
+                        afficherSuggestionsUnites(
+                            this
+                        )
+                    "
+                >
+
+                <div
+                    id="suggestionsUnites"
+                    class="suggestionsProduits"
+                ></div>
+
+                <div
+                    class="actionsCoursePopup"
+                >
+
+                    <button
+                        class="
+                            btnAjouterCoursePopup
+                        "
+                        onclick="
+                            enregistrerStock(
+                                '${section}'
+                            )
+                        "
+                    >
+
+                        Enregistrer
+
+                    </button>
+
+                    <button
+                        class="
+                            btnFermerCoursePopup
+                        "
+                        onclick="
+                            document
+                            .getElementById(
+                                'popupStock'
+                            )
+                            .remove()
+                        "
+                    >
+
+                        Fermer
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `
+
+    );
+
+};
+
 window.ouvrirProduitStock =
 function(id) {
 
