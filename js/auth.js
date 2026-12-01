@@ -9,6 +9,11 @@ import {
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 
+import {
+    initialiserNotifications
+}
+from "./services/notifications.js";
+
 const auth = getAuth(app);
 
 export { auth };
@@ -38,6 +43,8 @@ window.loginGoogle = async function () {
 
             return;
         }
+
+        await initialiserNotifications();
 
     } catch (e) {
 
