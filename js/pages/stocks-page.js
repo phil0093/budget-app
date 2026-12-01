@@ -151,70 +151,66 @@ function dessinerProduit(
     produit
 ) {
 
-    const resume = {};
-
-    (
-        produit.stocks || []
-    ).forEach(stock => {
-
-        if (
-            !resume[
-                stock.unite
-            ]
-        ) {
-
-            resume[
-                stock.unite
-            ] = 0;
-
-        }
-
-        resume[
-            stock.unite
-        ] += Number(
-            stock.quantite
-        );
-
-    });
-
-    const texteQuantites =
-        Object.entries(
-            resume
-        )
-        .map(
-            ([unite, qte]) =>
-                `${qte} ${unite}`
-        )
-        .join(
-            " + "
-        );
+    const nbStocks =
+        (
+            produit.stocks || []
+        ).length;
+    
+    let texteQuantites = "";
+    
+    if (nbStocks === 1) {
+    
+        const stock =
+            produit.stocks[0];
+    
+        texteQuantites =
+            `${stock.quantite} ${stock.unite}`;
+    
+    }
+    else {
+    
+        const total =
+            (
+                produit.stocks || []
+            )
+            .reduce(
+                (somme, stock) =>
+                    somme + Number(
+                        stock.quantite || 0
+                    ),
+                0
+            );
+    
+        texteQuantites =
+            `${total} (${nbStocks} stocks)`;
+    
+    }
 
     return `
 
         <div
             class="ligneProduitBDD"
+            onclick="
+                ouvrirProduitStock(
+                    '${produit.id}'
+                )
+            "
         >
-
-            <div>
-
-                <strong>
-
-                    ${produit.produit}
-
-                </strong>
-
-                <br>
-
-                <small>
-
-                    ${texteQuantites}
-
-                </small>
-
-            </div>
-
+    
+            <span>
+    
+                ${produit.produit}
+    
+            </span>
+    
+            <strong>
+    
+                ${texteQuantites}
+    
+            </strong>
+    
         </div>
-
+    
     `;
 
 }
