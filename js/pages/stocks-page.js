@@ -303,6 +303,26 @@ function(id) {
                 </div>
 
                 <div
+                    style="
+                        text-align:center;
+                        margin-top:15px;
+                    "
+                >
+                
+                    <button
+                        class="btnAjouterPersonne"
+                        onclick="
+                            ouvrirAjoutStockProduit(
+                                '${id}'
+                            )
+                        "
+                    >
+                        +
+                    </button>
+                
+                </div>
+
+                <div
                     class="actionsCoursePopup"
                 >
 
@@ -449,8 +469,17 @@ function(
 
 };
 
-window.ouvrirPopupAjoutStock =
-function(section) {
+window.ouvrirAjoutStockProduit =
+function(id) {
+
+    const produit =
+        stocks.find(
+            p => p.id === id
+        );
+
+    if (!produit) {
+        return;
+    }
 
     document.body.insertAdjacentHTML(
         "beforeend",
@@ -458,7 +487,7 @@ function(section) {
         `
 
         <div
-            id="popupStock"
+            id="popupAjoutStockProduit"
             class="popupFond"
         >
 
@@ -468,47 +497,16 @@ function(section) {
 
                 <h3>
 
-                    📦 Nouveau produit
+                    ${produit.produit}
 
                 </h3>
-
-                <label>
-                    Catégorie
-                </label>
-
-                <select id="stockCategorie">
-
-                    ${CATEGORIES_STOCK[
-                        section
-                    ]
-                    .map(
-                        cat => `
-
-                        <option>
-
-                            ${cat}
-
-                        </option>
-
-                    `)
-                    .join("")}
-
-                </select>
-
-                <label>
-                    Produit
-                </label>
-
-                <input
-                    id="stockProduit"
-                >
 
                 <label>
                     Quantité
                 </label>
 
                 <input
-                    id="stockQuantite"
+                    id="nouvelleQuantiteStock"
                     type="number"
                     step="0.01"
                 >
@@ -518,16 +516,16 @@ function(section) {
                 </label>
 
                 <input
-                    id="stockUnite"
+                    id="nouvelleUniteStock"
                     oninput="
-                        afficherSuggestionsUnites(
+                        afficherSuggestionsUnitesAjout(
                             this
                         )
                     "
                 >
 
                 <div
-                    id="suggestionsUnites"
+                    id="suggestionsUnitesAjout"
                     class="suggestionsProduits"
                 ></div>
 
@@ -540,13 +538,13 @@ function(section) {
                             btnAjouterCoursePopup
                         "
                         onclick="
-                            enregistrerStock(
-                                '${section}'
+                            ajouterQuantiteProduit(
+                                '${id}'
                             )
                         "
                     >
 
-                        Enregistrer
+                        Valider
 
                     </button>
 
@@ -557,7 +555,7 @@ function(section) {
                         onclick="
                             document
                             .getElementById(
-                                'popupStock'
+                                'popupAjoutStockProduit'
                             )
                             .remove()
                         "
@@ -576,6 +574,183 @@ function(section) {
         `
 
     );
+
+};
+
+window.afficherSuggestionsUnitesAjout =
+function(champ) {
+
+    const texte =
+        champ.value
+        .toLowerCase();
+
+    const conteneur =
+        document.getElementById(
+            "suggestionsUnitesAjout"
+        );
+
+    if (
+        texte.length < 2
+    ) {
+
+        conteneur.innerHTML =
+            "";
+
+        return;
+
+    }
+
+    conteneur.innerHTML =
+
+        unitesStock
+
+        .filter(
+            unite =>
+                unite
+                .toLowerCase()
+                .includes(
+                    texte
+                )
+        )
+
+        .slice(0, 5)
+
+        .map(
+            unite => `
+
+                <div
+                    class="suggestionProduit"
+                    onclick="
+                        choisirUniteAjout(
+                            '${unite}'
+                        )
+                    "
+                >
+
+                    ${unite}
+
+                </div>
+
+            `
+        )
+
+        .join("");
+
+};
+
+window.choisirUniteAjout =
+function(unite) {
+
+    document.getElementById(
+        "nouvelleUniteStock"
+    ).value =
+        unite;
+
+    document.getElementById(
+        "suggestionsUnitesAjout"
+    ).innerHTML =
+        "";
+
+};
+
+window.ajouterQuantiteProduit =
+async function(id) {
+
+    const produit =
+        stocks.find(
+            p => p.id === id
+        );
+
+    if (!produit) {
+        return;
+    }
+
+    const quantite =
+        Number(
+            document.getElementById(
+                "nouvelleQuantiteStock"
+            ).value
+        );
+
+    const unite =
+        document.getElementById(
+            "nouvelleUniteStock"
+        )
+        .value
+        .trim();
+
+    const nouveauxStocks =
+        [
+            ...(produit.stocks || [])
+        ];
+
+    const stockExistant =
+        nouveauxStocks.find(
+            s =>
+                s.unite
+                .toLowerCase()
+                ===
+                unite
+                .toLowerCase()
+        );
+
+    if (stockExistant) {
+
+        const fusionner =
+            confirm(
+                `Une unité "${unite}" existe déjà.\n\nVoulez-vous fusionner les quantités ?`
+            );
+
+        if (fusionner) {
+
+            stockExistant.quantite +=
+                quantite;
+
+        } else {
+
+            nouveauxStocks.push({
+
+                quantite,
+
+                unite
+
+            });
+
+        }
+
+    } else {
+
+        nouveauxStocks.push({
+
+            quantite,
+
+            unite
+
+        });
+
+    }
+
+    await modifierStock(
+        produit.id,
+        {
+            stocks:
+                nouveauxStocks
+        }
+    );
+
+    document
+        .getElementById(
+            "popupAjoutStockProduit"
+        )
+        ?.remove();
+
+    document
+        .getElementById(
+            "popupProduitStock"
+        )
+        ?.remove();
+
+    afficherStocks();
 
 };
 
