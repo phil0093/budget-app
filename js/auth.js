@@ -44,8 +44,6 @@ window.loginGoogle = async function () {
             return;
         }
 
-        await initialiserNotifications();
-
     } catch (e) {
 
         console.error("Erreur connexion :", e);
@@ -69,11 +67,11 @@ window.logout = async function () {
 
 };
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
 
     const userInfo =
         document.getElementById("userInfo");
-
+    
     const loginBtn =
         document.getElementById("loginBtn");
 
@@ -84,6 +82,8 @@ onAuthStateChanged(auth, user => {
 
         window.currentUser = user;
 
+        await initialiserNotifications();
+        
         document.getElementById(
             "application"
         ).style.display = "block";
