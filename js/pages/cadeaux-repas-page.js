@@ -196,15 +196,7 @@ function dessinerSection(
                                             class="infosCadeauRepas"
                                         >
     
-                                            <div
-                                                class="titreCadeauRepas"
-                                            >
-       
-                                                ${(item.description || "")
-                                                    .trim()
-                                                }
-
-                                            </div>
+                                            <div class="titreCadeauRepas">${(item.description || "").trim()}</div>
     
                                             <div
                                                 class="detailsCadeauRepas"
