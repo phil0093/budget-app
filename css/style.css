@@ -2505,3 +2505,42 @@ body {
     background: #0e425a;
 
 }
+
+
+.ligneProduitBDD {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #eee;
+
+    cursor: pointer;
+
+}
+
+.ligneProduitBDD:hover {
+
+    background: #f0f7fb;
+
+}
+
+.ligneProduitBDD span {
+
+    font-size: 14px;
+
+}
+
+.ligneProduitBDD strong {
+
+    color: #14597a;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+}
