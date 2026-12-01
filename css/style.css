@@ -1614,16 +1614,16 @@ body {
 .carteRecette {
     background: white;
     border-radius: 10px;
-    padding: 6px 10px;
-    margin-bottom: 6px;
+    padding: 4px 8px;
+    margin-bottom: 0;
 }
-.carteRecette + .carteRecette {
 
-    border-top: 1px dashed #d0d7de;
+.carteRecette:not(:last-child) {
 
-    padding-top: 6px;
+    border-bottom: 1px dashed #d0d7de;
 
 }
+
 .titreRecette {
 
     width: 100%;
@@ -1701,7 +1701,7 @@ body {
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    padding: 8px 10px;
+    padding: 6px 8px;
     background: #f5f5f5;
     border-radius: 8px;
 }
