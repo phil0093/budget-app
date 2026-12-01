@@ -10,7 +10,6 @@ import "./pages/documents-page.js";
 import "./pages/cadeaux-repas-page.js";
 import "./pages/recherche-page.js";
 import {masquerZones} from "./utils.js";
-import {initialiserNotifications} from "./services/notifications.js";
 import { chargerRdvsMois } from "./services/calendrier.js";
 
 if ("serviceWorker" in navigator) {
@@ -18,8 +17,6 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js")
     
 }
-
-initialiserNotifications();
 
 window.toggleMenu = function() {
 
