@@ -657,42 +657,153 @@ async function(
     section
 ) {
 
-    await ajouterStock({
+    const produit =
+        document.getElementById(
+            "stockProduit"
+        )
+        .value
+        .trim()
+        .replace(/\s+/g, " ");
 
-        emplacement:
-            section,
+    const categorie =
+        document.getElementById(
+            "stockCategorie"
+        ).value;
 
-        categorie:
+    const quantite =
+        Number(
             document.getElementById(
-                "stockCategorie"
-            ).value,
+                "stockQuantite"
+            ).value
+        );
 
-        produit:
-            document.getElementById(
-                "stockProduit"
-            ).value,
+    const unite =
+        document.getElementById(
+            "stockUnite"
+        )
+        .value
+        .trim();
 
-        stocks: [
+    if (!produit || !unite || !quantite) {
 
-            {
+        alert(
+            "Veuillez renseigner le produit, la quantité et l'unité."
+        );
+    
+        return;
+    
+    }
+    
+    const produitExistant =
+        stocks.find(
+            p =>
 
-                quantite:
-                    Number(
-                        document.getElementById(
-                            "stockQuantite"
-                        ).value
-                    ),
+                p.emplacement === section
 
-                unite:
-                    document.getElementById(
-                        "stockUnite"
-                    ).value
+                &&
+
+                p.categorie === categorie
+
+                &&
+
+                p.produit.toLowerCase()
+                    ===
+                    produit.toLowerCase()
+        );
+
+    if (produitExistant) {
+
+        const nouveauxStocks =
+            [
+                ...(produitExistant.stocks || [])
+            ];
+
+        const stockExistant =
+            nouveauxStocks.find(
+                s =>
+
+                    s.unite
+                        .trim()
+                        .toLowerCase()
+
+                    ===
+
+                    unite
+                        .trim()
+                        .toLowerCase()
+            );
+
+        if (stockExistant) {
+
+            const fusionner =
+                confirm(
+                    `Une unité "${unite}" existe déjà.\n\nVoulez-vous fusionner les quantités ?`
+                );
+
+            if (fusionner) {
+
+                stockExistant.quantite +=
+                    quantite;
+
+            } else {
+
+                nouveauxStocks.push({
+
+                    quantite,
+
+                    unite
+
+                });
 
             }
 
-        ]
+        } else {
 
-    });
+            nouveauxStocks.push({
+
+                quantite,
+
+                unite
+
+            });
+
+        }
+
+        await modifierStock(
+            produitExistant.id,
+            {
+                stocks:
+                    nouveauxStocks
+            }
+        );
+
+    }
+    else {
+
+        await ajouterStock({
+
+            emplacement:
+                section,
+
+            categorie,
+
+            produit,
+
+            stocks: [
+
+                {
+
+                    quantite,
+
+                    unite
+
+                }
+
+            ]
+
+        });
+
+    }
 
     document
         .getElementById(
