@@ -1612,17 +1612,18 @@ body {
 
 }
 .carteRecette {
-
     background: white;
-
     border-radius: 10px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+}
+.carteRecette + .carteRecette {
 
-    padding: 15px;
+    border-top: 1px dashed #d0d7de;
 
-    margin-bottom: 20px;
+    padding-top: 6px;
 
 }
-
 .titreRecette {
 
     width: 100%;
@@ -1697,19 +1698,12 @@ body {
 
 }
 .enteteRecette {
-
     font-size: 15px;
-
     font-weight: bold;
-
     cursor: pointer;
-
-    padding: 12px;
-
+    padding: 8px 10px;
     background: #f5f5f5;
-
     border-radius: 8px;
-
 }
 
 .enteteRecette:hover {
