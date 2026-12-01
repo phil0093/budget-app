@@ -1,6 +1,8 @@
 import {
     chargerStocks,
     ajouterStock,
+    modifierStock,
+    supprimerStock,
     chargerUnitesStock
 }
 from "../services/stocks.js";
@@ -214,6 +216,238 @@ function dessinerProduit(
     `;
 
 }
+
+window.ouvrirProduitStock =
+function(id) {
+
+    const produit =
+        stocks.find(
+            p => p.id === id
+        );
+
+    if (!produit) {
+        return;
+    }
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+
+        `
+
+        <div
+            id="popupProduitStock"
+            class="popupFond"
+        >
+
+            <div
+                class="popupContenu"
+            >
+
+                <h3>
+
+                    ${produit.produit}
+
+                </h3>
+
+                <div
+                    class="listeStocksProduit"
+                >
+
+                    ${(produit.stocks || [])
+                        .map(
+                            (stock, index) => `
+
+                                <div
+                                    class="
+                                        ligneStockDetail
+                                    "
+                                >
+
+                                    <div>
+
+                                        ${stock.unite}
+
+                                    </div>
+
+                                    <div>
+
+                                        ${
+                                            stock.quantite
+                                        }
+
+                                    </div>
+
+                                    <button
+                                        class="
+                                            btn-action
+                                        "
+                                        onclick="
+                                            ouvrirConsommationStock(
+                                                '${id}',
+                                                ${index}
+                                            )
+                                        "
+                                    >
+
+                                        🍴
+
+                                    </button>
+
+                                </div>
+
+                            `
+                        )
+                        .join("")
+                    }
+
+                </div>
+
+                <div
+                    class="actionsCoursePopup"
+                >
+
+                    <button
+                        class="
+                            btnFermerCoursePopup
+                        "
+                        onclick="
+                            document
+                            .getElementById(
+                                'popupProduitStock'
+                            )
+                            .remove()
+                        "
+                    >
+
+                        Fermer
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `
+
+    );
+
+};
+
+window.ouvrirConsommationStock =
+function(
+    produitId,
+    stockIndex
+) {
+
+    const produit =
+        stocks.find(
+            p => p.id === produitId
+        );
+
+    if (!produit) {
+        return;
+    }
+
+    const stock =
+        produit.stocks[stockIndex];
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+
+        `
+
+        <div
+            id="popupConsommationStock"
+            class="popupFond"
+        >
+
+            <div
+                class="popupContenu"
+            >
+
+                <h3>
+
+                    ${produit.produit}
+
+                </h3>
+
+                <label>
+
+                    Quantité disponible
+
+                </label>
+
+                <div
+                    class="valeurStockDisponible"
+                >
+
+                    ${stock.quantite}
+                    ${stock.unite}
+
+                </div>
+
+                <label>
+
+                    Quantité à consommer
+
+                </label>
+
+                <input
+                    id="quantiteConsommee"
+                    type="number"
+                    step="0.01"
+                >
+
+                <div
+                    class="actionsCoursePopup"
+                >
+
+                    <button
+                        class="
+                            btnAjouterCoursePopup
+                        "
+                        onclick="
+                            validerConsommationStock(
+                                '${produitId}',
+                                ${stockIndex}
+                            )
+                        "
+                    >
+
+                        Valider
+
+                    </button>
+
+                    <button
+                        class="
+                            btnFermerCoursePopup
+                        "
+                        onclick="
+                            document
+                            .getElementById(
+                                'popupConsommationStock'
+                            )
+                            .remove()
+                        "
+                    >
+
+                        Fermer
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `
+
+    );
+
+};
 
 window.ouvrirPopupAjoutStock =
 function(section) {
@@ -470,3 +704,88 @@ async function(
 
 };
 
+window.validerConsommationStock =
+async function(
+    produitId,
+    stockIndex
+) {
+
+    const produit =
+        stocks.find(
+            p => p.id === produitId
+        );
+
+    if (!produit) {
+        return;
+    }
+
+    const consommation =
+        Number(
+            document.getElementById(
+                "quantiteConsommee"
+            ).value
+        );
+
+    if (
+        !consommation ||
+        consommation <= 0
+    ) {
+        return;
+    }
+
+    const stocksProduit =
+        [...produit.stocks];
+
+    stocksProduit[
+        stockIndex
+    ].quantite -= consommation;
+
+    if (
+        stocksProduit[
+            stockIndex
+        ].quantite <= 0
+    ) {
+
+        stocksProduit.splice(
+            stockIndex,
+            1
+        );
+
+    }
+
+    if (
+        stocksProduit.length === 0
+    ) {
+
+        await supprimerStock(
+            produitId
+        );
+
+    }
+    else {
+
+        await modifierStock(
+            produitId,
+            {
+                stocks:
+                    stocksProduit
+            }
+        );
+
+    }
+
+    document
+        .getElementById(
+            "popupConsommationStock"
+        )
+        ?.remove();
+
+    document
+        .getElementById(
+            "popupProduitStock"
+        )
+        ?.remove();
+
+    await afficherStocks();
+
+};
