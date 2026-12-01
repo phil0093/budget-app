@@ -29,6 +29,20 @@ onMessage(messaging, (payload) => {
 
 export async function initialiserNotifications() {
 
+    if (!auth.currentUser) {
+        return;
+    }
+
+    const estMobile =
+        /Android|iPhone|iPad|iPod/i
+        .test(
+            navigator.userAgent
+        );
+
+    if (!estMobile) {
+        return;
+    }
+
     try {
 
         const permission =
@@ -66,7 +80,7 @@ export async function initialiserNotifications() {
                 dateMaj:
                     new Date().toISOString(),
                 test:
-                    "VERSION_PUSH_V1"
+                    "VERSION_V2"
             }
         );
         
