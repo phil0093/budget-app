@@ -15,6 +15,9 @@ export const CATEGORIES_STOCK = {
     ],
 
     "Cellier": [
+        "Yaourts Louis",
+        "Compotes Louis",
+        "Plats Louis",
         "Conserves",
         "Sauces",
         "Féculents",
@@ -36,6 +39,9 @@ export const ICONES_STOCK = {
     "Viandes Louis": "🍗",
     "Féculents Louis": "🍝",
 
+    "Yaourts Louis": "",
+    "Compotes Louis": "",
+    "Plats Louis": "",
     "Conserves": "🥫",
     "Sauces": "🍅",
     "Féculents": "🌾",
