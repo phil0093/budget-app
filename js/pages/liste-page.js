@@ -225,7 +225,17 @@ window.gererEntreeListe = function(event, index) {
     const zone =
         document.getElementById(`ligne-${index}`);
 
-    if (event.key === " " && zone.value === "") {
+    if (
+            (
+                event.key === " "
+                ||
+                event.key === "Spacebar"
+                ||
+                event.code === "Space"
+            )
+            &&
+            zone.value.trim() === ""
+        ) {
     
         event.preventDefault();
     
