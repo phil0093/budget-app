@@ -1342,49 +1342,54 @@ async function(
                         Gestion des produits
                     </h3>
                 
-                    <button
-                        class="btnModifierListe"
-                        onclick="
-                            toggleTriProduits()
-                        "
-                        title="
-                            Changer le tri
+                    <div
+                        style="
+                            display:flex;
+                            gap:8px;
+                            align-items:center;
                         "
                     >
-                        ${
-                            triProduitsAlphabetique
-                                ? "🕒"
-                                : "🔤"
-                        }
-                    </button>
+                
+                        <button
+                            class="btnModifierListe"
+                            onclick="
+                                toggleTriProduits()
+                            "
+                            title="
+                                Changer le tri
+                            "
+                        >
+                            ${
+                                triProduitsAlphabetique
+                                    ? "🕒"
+                                    : "🔤"
+                            }
+                        </button>
+                
+                        <button
+                            class="btnCorbeilleListe"
+                            style="
+                                width:36px;
+                                height:36px;
+                                font-size:14px;
+                            "
+                            onclick="
+                                document
+                                    .getElementById(
+                                        'popupProduitsBDD'
+                                    )
+                                    .remove()
+                            "
+                            title="Fermer"
+                        >
+                            ✕
+                        </button>
+                
+                    </div>
                 
                 </div>
 
                 ${htmlProduits}
-
-                <div
-                    class="actionsCoursePopup"
-                    style="
-                        margin-top:15px;
-                    "
-                >
-
-                    <button
-                        class="
-                            btnFermerCoursePopup
-                        "
-                        onclick="
-                            document
-                                .getElementById(
-                                    'popupProduitsBDD'
-                                )
-                                .remove()
-                        "
-                    >
-                        Fermer
-                    </button>
-
-                </div>
 
             </div>
 
