@@ -873,8 +873,8 @@ body {
 }
 .zoneProduitPopup {
 
-    flex: 1;
-
+    flex: 1 1 auto;
+    min-width: 0;
     position: relative;
 
 }
@@ -896,9 +896,9 @@ body {
 }
 .quantiteCoursePopup {
 
-    width: 70px;
+    width: 60px !important;
 
-    flex-shrink: 0;
+    flex: 0 0 60px;
 
     text-align: center;
 
@@ -909,8 +909,8 @@ body {
     border-radius: 8px;
 
     background: #eef6fb;
-
 }
+
 .actionsCoursePopup {
 
     display: flex;
