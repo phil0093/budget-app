@@ -27,6 +27,7 @@ let courseActive = "";
 let produits = [];
 let selectionSuggestionProduit =
     false;
+let triProduitsAlphabetique = false;
 
 window.afficherCourses =
 async function() {
@@ -1213,23 +1214,48 @@ async function(
     const produits =
         await chargerProduits();
 
-    const htmlProduits =
-        produits
-        .sort(
+    const produitsTries =
+        [...produits];
+    
+    if (
+        triProduitsAlphabetique
+    ) {
+    
+        produitsTries.sort(
+            (a, b) =>
+                a.nom.localeCompare(
+                    b.nom,
+                    "fr",
+                    {
+                        sensitivity:
+                            "base"
+                    }
+                )
+        );
+    
+    }
+    else {
+    
+        produitsTries.sort(
             (a, b) => {
-        
+    
                 const dateA =
                     a.dateAjout || "";
-        
+    
                 const dateB =
                     b.dateAjout || "";
-        
+    
                 return dateB.localeCompare(
                     dateA
                 );
-        
+    
             }
-        )
+        );
+    
+    }
+    
+    const htmlProduits =
+        produitsTries
         .map(produit => `
 
             <div class="ligneProduitBDD">
@@ -1299,9 +1325,40 @@ async function(
                 "
             >
 
-                <h3>
-                    Gestion des produits
-                </h3>
+                <div
+                    style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        margin-bottom:15px;
+                    "
+                >
+                
+                    <h3
+                        style="
+                            margin:0;
+                        "
+                    >
+                        Gestion des produits
+                    </h3>
+                
+                    <button
+                        class="btnModifierListe"
+                        onclick="
+                            toggleTriProduits()
+                        "
+                        title="
+                            Changer le tri
+                        "
+                    >
+                        ${
+                            triProduitsAlphabetique
+                                ? "🕒"
+                                : "🔤"
+                        }
+                    </button>
+                
+                </div>
 
                 ${htmlProduits}
 
@@ -1347,6 +1404,34 @@ async function(
             positionScroll;
     
     }
+
+};
+
+window.toggleTriProduits =
+function() {
+
+    const popup =
+        document.querySelector(
+            "#popupProduitsBDD .popupContenu"
+        );
+
+    const positionScroll =
+        popup
+        ? popup.scrollTop
+        : 0;
+
+    triProduitsAlphabetique =
+        !triProduitsAlphabetique;
+
+    document
+        .getElementById(
+            "popupProduitsBDD"
+        )
+        ?.remove();
+
+    ouvrirGestionProduits(
+        positionScroll
+    );
 
 };
 
